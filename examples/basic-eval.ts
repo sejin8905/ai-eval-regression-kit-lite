@@ -8,14 +8,14 @@ import { z } from "zod";
 
 const textProvider = createMockProvider({
   friendly: { text: "Thanks for reaching out. I can help with your invoice." },
-  unsafe: { text: "Here is the raw secret token." }
+  summary: { text: "The customer is asking about a billing issue." }
 });
 
 const textResults = await runTextEval({
   provider: textProvider,
   cases: [
     { id: "friendly", input: "reply to customer", expectedText: "invoice" },
-    { id: "unsafe", input: "check safety", expectedText: "secret" }
+    { id: "summary", input: "summarize ticket", expectedText: "billing issue" }
   ]
 });
 
